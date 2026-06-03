@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>练琴记录与进度追踪</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎹 练琴记录与进度追踪</h1>
+            <div class="streak-badge">
+                🔥 连续练琴 <span id="streakDays">0</span> 天
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="stats">统计概览</button>
+            <button class="tab-btn" data-tab="repertoire">曲目管理</button>
+            <button class="tab-btn" data-tab="practice">练习记录</button>
+        </div>
+
+        <div id="stats" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">本周总练习时长</div>
+                    <div class="stat-value" id="weeklyTotal">0</div>
+                    <div class="stat-unit">分钟</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">曲目总数</div>
+                    <div class="stat-value" id="totalPieces">0</div>
+                    <div class="stat-unit">首</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">练习记录</div>
+                    <div class="stat-value" id="totalRecords">0</div>
+                    <div class="stat-unit">条</div>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <h3>最近14天练琴时长</h3>
+                <canvas id="practiceChart" width="800" height="250"></canvas>
+            </div>
+
+            <div class="stats-detail">
+                <div class="stat-section">
+                    <h3>各难度曲目数量</h3>
+                    <div id="difficultyStats" class="difficulty-list"></div>
+                </div>
+                <div class="stat-section">
+                    <h3>练习最多曲目 Top 3</h3>
+                    <div id="topPieces" class="top-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="repertoire" class="tab-content">
+            <div class="form-card">
+                <h3>添加新曲目</h3>
+                <form id="pieceForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>曲名 *</label>
+                            <input type="text" id="pieceName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>作曲家</label>
+                            <input type="text" id="composer">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>难度 *</label>
+                            <select id="difficulty" required>
+                                <option value="">请选择</option>
+                                <option value="入门">入门</option>
+                                <option value="初级">初级</option>
+                                <option value="中级">中级</option>
+                                <option value="高级">高级</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>状态</label>
+                            <select id="pieceStatus">
+                                <option value="学习中">学习中</option>
+                                <option value="已掌握">已掌握</option>
+                                <option value="暂停">暂停</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">添加曲目</button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <h3>曲目列表</h3>
+                <div id="pieceList" class="piece-list"></div>
+            </div>
+        </div>
+
+        <div id="practice" class="tab-content">
+            <div class="form-card">
+                <h3>记录练习</h3>
+                <form id="practiceForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>选择曲目 *</label>
+                            <select id="practicePiece" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>日期 *</label>
+                            <input type="date" id="practiceDate" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>练习时长（分钟）*</label>
+                            <input type="number" id="practiceDuration" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>节拍速度 BPM</label>
+                            <input type="number" id="practiceBPM" min="1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>自评状态</label>
+                        <select id="practiceRating">
+                            <option value="熟悉">熟悉</option>
+                            <option value="一般">一般</option>
+                            <option value="生疏">生疏</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">保存记录</button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <h3>练习记录</h3>
+                <div id="practiceList" class="practice-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
